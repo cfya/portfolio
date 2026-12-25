@@ -245,10 +245,11 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 @media(max-width:620px){#nav .me{display:none}#nav div{width:100%;justify-content:space-between;gap:8px}.film #snd{gap:6px;min-width:44px}#snd svg{width:22px}}
 @media(max-width:372px){.film #snd span{display:none}.film #snd{justify-content:flex-end}}
 @media(max-width:620px){
-.film #say{bottom:calc(var(--xb,0px) + 21vh);max-width:15em;font-size:24px}.film #hint{left:20px;right:auto;bottom:calc(var(--xb,0px) + 8vh)}.film #hint .hand{text-align:left;font-size:29px;transform-origin:0 0}
+.film #say{bottom:calc(var(--xb,0px) + 21vh);max-width:min(11.6em,calc(100vw - 2*var(--mg)));font-size:24px}.film #hint{left:var(--mg);right:auto;bottom:calc(var(--xb,0px) + 8vh)}.film #hint .hand{text-align:left;font-size:29px;transform-origin:0 0}
 .film.tallv #nav{padding-top:2px;padding-bottom:2px}.film #rew{top:calc(38.5vh - 73px);top:calc(38.5svh - 73px);bottom:auto;right:max(15vw,56px);width:auto;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:12px}.film #rew img{width:112px}.film #rew .hand{margin:0 0 12px}.film #hello .links{gap:4px 20px}.film #hello .big{bottom:calc(var(--xb,0px) + 5vh + 74px)}}
 .film.tallv #shut{top:calc(var(--ctop) - 66px)}
 @media(max-height:720px) and (min-width:861px){.film #hello h2{top:45vh;font-size:clamp(56px,min(10vw,17vh),130px)}.film #hello h2+p{top:calc(45vh + min(11.4vw,19.6vh))}.film #hello .big{bottom:calc(var(--xb,0px) + 12vh);font-size:clamp(19px,min(3vw,5.4vh),36px)}}
+@media(max-width:620px) and (max-height:620px){.film #hint{bottom:calc(var(--xb,0px) + 4.5vh)}}
 /* a phone held sideways */
 .film.short #nav{font-size:14.5px;padding-top:6px;padding-bottom:6px}.film.short #nav div{gap:16px}
 .film.short .push{font-size:15px;min-height:36px;gap:9px}.film.short .push i{width:32px;height:32px}.film.short .push i::after{inset:11px}
@@ -277,7 +278,7 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 <section id="hero" class="wrap">
 <h1 class="sr">Aman Pahwa, product designer</h1>
 <svg id="name" viewBox="-60 -70 780 140" fill="none" stroke="#141416" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="The name Aman written in one continuous line"><path/><circle cx="700" cy="0" r="7" fill="#f04e16" stroke="none"/></svg>
-<p id="say">I’m a product designer. I design the way I listen: closely, and on repeat.</p>
+<p id="say">I’m a product designer. I&nbsp;design the way I&nbsp;listen: closely, and on repeat.</p>
 <button id="move" class="push"><i></i>Play the moving version</button>
 <p id="hint" class="film-only"><span class="hand">scroll, and the line winds itself into a record</span></p>
 </section>
@@ -792,8 +793,15 @@ addEventListener('scroll',ask,{passive:true});for(const e of['wheel','touchstart
 addEventListener('pointermove',e=>{if(!on)return;ptr.x=e.clientX/W;const y=e.clientY,ly=S<.35?N.y:S>T.out[1]-.2?.385*H:-1;if(ly>0&&ptr.py!==undefined&&(ptr.py-ly)*(y-ly)<0&&performance.now()-(ptr.pt||0)>90){ptr.pt=performance.now();pluck(e.clientX,clamp(Math.abs(y-ptr.py)*.9,6,26)*Math.sign(y-ptr.py))}ptr.py=y;ask()},{passive:true});
 function pluck(x,a){plucks.push({x,a,t:performance.now()});if(plucks.length>4)plucks.shift();Snd.hit('pluck',x/W);ask()}
 stage.addEventListener('pointerdown',e=>{const ly=S<.35?N.y:S>T.out[1]-.2?.385*H:-1;if(ly>0&&Math.abs(e.clientY-ly)<70)pluck(e.clientX,20)});
-const HASH={effectsengine:0,'static-ip':1,'dark-mode':2,risk:3,'spare-key':4},setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
-$$('[data-go]').forEach(a=>a.onclick=e=>{if(!on)return;e.preventDefault();if(openK>=0)closeCase();glide(STOPS[a.dataset.go]);setHash(a.dataset.go==='top'?'':a.dataset.go)});
+const HASH={effectsengine:0,'static-ip':1,'dark-mode':2,risk:3,'spare-key':4},spot=h=>STOPS[h]!==undefined?STOPS[h]:HASH[h]!==undefined?T.trk+HASH[h]*T.len+.45:null;
+/* the address follows the film, and Back closes an open case instead of leaving the site */
+const hKey=()=>location.href+(history.state&&history.state.cs?'|':'');let here=hKey(),quiet=0;
+const mark=(how,st,h)=>{try{history[how](st,'',h?'#'+h:location.pathname+location.search)}catch(_){}here=hKey()},setHash=h=>mark('replaceState',null,h),keep=v=>{try{history.scrollRestoration=v}catch(_){}};
+const route=()=>{const k=hKey();if(k===here)return;here=k;keep('auto');if(quiet){quiet=0;return}if(!on)return;const h=location.hash.slice(1),st=history.state||{};
+  if(st.cs&&HASH[h]!==undefined){openCase(HASH[h],1);return}
+  closeCase(1);const at=st.at!==undefined?st.at:spot(h);if(at!==null&&Math.abs(at-S)>.6)glide(at)};
+addEventListener('popstate',route);addEventListener('hashchange',route);
+$$('[data-go]').forEach(a=>a.onclick=e=>{if(!on)return;e.preventDefault();closeCase(1);glide(STOPS[a.dataset.go]);setHash(a.dataset.go==='top'?'':a.dataset.go)});
 /* the needle is the scrollbar */
 armhit.onpointerdown=e=>{armhit.setPointerCapture(e.pointerId);armhit._d=1;root.classList.add('drag');tw=null;ask()};armhit.onpointerup=armhit.onpointercancel=()=>{armhit._d=0;root.classList.remove('drag');settle();ask()};
 armhit.onpointermove=e=>{if(!armhit._d)return;const b=stage.getBoundingClientRect(),a=Math.atan2(-(e.clientX-b.left-P.arm.x),e.clientY-b.top-P.arm.y)/RAD-P.arm.r,ph=(62.1-a)*RAD,rr=Math.sqrt(Math.max(0,52.43-52.27*Math.cos(ph)))/R0;
@@ -801,9 +809,10 @@ armhit.onpointermove=e=>{if(!armhit._d)return;const b=stage.getBoundingClientRec
 /* cases */
 const chapOf=c=>{const m=c.scrollHeight-c.clientHeight;return m>0?c.scrollTop/m:0};
 cases.forEach((c,k)=>c.addEventListener('scroll',()=>{chap=chapOf(c);ask()},{passive:true}));
-$$('[data-open]').forEach(b=>b.onclick=()=>{const k=+b.dataset.open;glide(T.trk+k*T.len+.45,500);openK=k;root._closing=0;chap=0;cases[k].scrollTop=0;trk[k].insertBefore(shut,cases[k]);trk[k].classList.add('open');root.classList.add('lock','lockd');setHash(Object.keys(HASH)[k]);setTimeout(()=>shut.focus({preventScroll:true}),60);Snd.hit('push');ask()});
-function closeCase(){if(openK<0)return;root._closing=1;root.classList.remove('lock','lockd');Snd.hit('push');ask()}
-shut.onclick=closeCase;addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK>=0)closeCase();else if(play>=0)setPlay(-1)}
+$$('[data-open]').forEach(b=>b.onclick=()=>openCase(+b.dataset.open));
+function openCase(k,re){const h=Object.keys(HASH)[k];if(!re&&self!==top)setHash(h);else{keep('manual');if(!re){mark('replaceState',{at:S},location.hash.slice(1));mark('pushState',{cs:1},h)}}glide(T.trk+k*T.len+.45,500);openK=k;root._closing=0;chap=0;cases[k].scrollTop=0;trk[k].insertBefore(shut,cases[k]);trk[k].classList.add('open');root.classList.add('lock','lockd');setTimeout(()=>shut.focus({preventScroll:true}),60);Snd.hit('push');ask()}
+function closeCase(re){if(openK<0||root._closing)return;root._closing=1;root.classList.remove('lock','lockd');Snd.hit('push');ask();if(!re&&history.state&&history.state.cs){quiet=1;history.back()}}
+shut.onclick=()=>closeCase();addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK>=0)closeCase();else if(play>=0)setPlay(-1)}
   const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,v=e.key==='ArrowDown'||e.key==='PageDown'?1:e.key==='ArrowUp'||e.key==='PageUp'?-1:0;if(!on||e.altKey||e.ctrlKey||e.metaKey||e.target.matches&&e.target.matches('input'))return;
   if(openK>=0){if(d||v){e.preventDefault();const n=gC[openK].length;toChap(cases[openK],clamp(Math.floor(chap*n*.9999),0,n-1)+(d||v))}}
   else if(d&&shown>=0){e.preventDefault();step(-d)}
@@ -848,7 +857,7 @@ setInterval(syncSw,120);document.addEventListener('visibilitychange',()=>Snd.pau
 root.classList.add('js');$('#move').onclick=()=>{scrollTo(0,0);start(true)};
 $('#skip').onclick=e=>{e.preventDefault();start(false);scrollTo(0,0)};mq.onchange=()=>start(!mq.matches);
 const go=location.hash.slice(1);start(!mq.matches);document.fonts&&document.fonts.ready.then(()=>{if(on){layout();ask()}});
-const at0=STOPS[go]!==undefined?STOPS[go]:HASH[go]!==undefined?T.trk+HASH[go]+.45:null;if(on&&at0!==null){window.scrollTo(0,at0*H);S=goal=at0;intro=1;ask()}
+if(history.state&&history.state.cs)setHash(go);const at0=spot(go);if(on&&at0!==null){window.scrollTo(0,at0*H);S=goal=at0;intro=1;ask()}
 stage.addEventListener('scroll',()=>{stage.scrollTop=stage.scrollLeft=0});
 let pr0=null;addEventListener('beforeprint',()=>{if(on){pr0=S;start(false)}});addEventListener('afterprint',()=>{if(pr0===null)return;const s=pr0;pr0=null;start(true);window.scrollTo(0,s*H);S=goal=s;intro=1;ask()});
 addEventListener('load',()=>{const f=()=>$$('#stage img').forEach(i=>i.decode&&i.decode().catch(()=>{}));window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600)});
