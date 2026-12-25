@@ -188,11 +188,11 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 .front .nm{position:absolute;left:4.4cqw;top:3.4cqw;font-size:17.3cqw;font-weight:600;letter-spacing:-.062em;line-height:.9;white-space:nowrap}
 .front .pane>img{position:absolute;left:50%;bottom:0;width:101.5cqw;max-width:none;transform:translateX(-50%);filter:grayscale(1) contrast(1.1)}
 .st{position:absolute;font-weight:600;letter-spacing:-.015em;line-height:1.14}.st cite{display:block;font-style:normal;font-weight:500;letter-spacing:0;margin-top:.45em}
-.s1{left:4.4cqw;bottom:5.4cqw;width:max(25.5cqw,128px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2.4cqw;font-size:max(2.75cqw,13.5px);transform:rotate(-9deg)}.s1{text-wrap:balance}.s1 span{white-space:nowrap}.s1 cite{font-size:max(1.95cqw,11.5px);line-height:1.15}
+.s1{left:4.4cqw;bottom:5.4cqw;width:max(25.5cqw,128px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2.4cqw;font-size:max(2.75cqw,13.5px);transform:rotate(-9deg)}.s1,.s2{text-wrap:balance}.s1 span{white-space:nowrap}.s1 cite{font-size:max(1.95cqw,11.5px);line-height:1.15}
 .s2{right:4.4cqw;bottom:5.4cqw;width:max(31cqw,150px);background:#141416;color:#f3f2ee;padding:2.2cqw 2.4cqw;font-size:max(2.35cqw,12.5px);transform:rotate(3deg);box-shadow:0 0 0 1.5px rgba(243,242,238,.9)}.s2 cite{font-size:max(1.95cqw,11.5px)}
 .back .pane{background:#f1efe9;color:#141416}.back .in{position:absolute;inset:0;padding:5cqw;font-size:max(2.42cqw,12.5px);line-height:1.32}
 .back h3{margin-left:-.035em;font-size:11cqw;letter-spacing:-.055em;line-height:.9;font-weight:600}
-.back dl{margin:3.6cqw 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);border-top:2px solid #141416}.back dt,.back dd{margin:0;padding:1.25cqw 0;border-bottom:1px solid rgba(20,20,22,.3)}.back dt{font-weight:700}.back dd{display:flex;justify-content:space-between;gap:0 10px;flex-wrap:wrap}
+.back dl{margin:3.6cqw 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);border-top:2px solid #141416}.back dt,.back dd{margin:0;padding:1.25cqw 0;border-bottom:1px solid rgba(20,20,22,.3)}.back dt{font-weight:700}.back dd{display:flex;justify-content:space-between;gap:0 10px;flex-wrap:wrap}.back dd span{margin-left:auto}
 .back .two{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;margin-top:3cqw;width:100%}.back .two b{display:block;font-weight:700}.back .two p{text-wrap:balance}
 .back .cat{display:block;position:absolute;right:5cqw;bottom:4.6cqw;text-align:right}.back .cat b{display:block;font-weight:700}
 .back .pics{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:2cqw}.back .pics img{width:20cqw;height:20cqw;object-fit:cover;filter:grayscale(1) contrast(1.08)}
@@ -203,7 +203,7 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 .film .abt{position:absolute;z-index:90;left:var(--ax);top:var(--ay);width:var(--aw);pointer-events:none}
 .film #about h2{font-size:var(--th)}.film .abt p{margin-top:16px;font-size:var(--tp);line-height:1.4;max-width:25em}
 
-@container (max-width:400px){.back .in{font-size:max(3.3cqw,11.2px);line-height:1.28}.back h3{font-size:10.4cqw}.back dl{grid-template-columns:33% 1fr;margin-top:2.6cqw}.back dt,.back dd{padding:1.05cqw 0}.back .two{gap:3.4cqw;margin-top:2.4cqw}.back .pics img{width:15.5cqw;height:15.5cqw}}
+@container (max-width:400px){.back .in{padding:4.4cqw;font-size:clamp(10.2px,3.5cqw,12.5px);line-height:1.28}.back h3{font-size:10.4cqw}.back dl{grid-template-columns:auto 1fr;margin-top:2.6cqw}.back dt,.back dd{padding:1.05cqw 0}.back dt{padding-right:9px}.back dd{gap:0 8px}.back .two{gap:3.4cqw;margin-top:2.4cqw}.back .pics{left:4.4cqw;bottom:4.6cqw}.back .cat{right:4.4cqw;bottom:4.2cqw}.back .pics img{width:15.5cqw;height:15.5cqw}}
 
 .cast{display:none}.film .cast{display:block;position:absolute;left:0;top:0;width:400px;height:400px;border-radius:2px;transform-origin:0 0;visibility:hidden;pointer-events:none;box-shadow:0 1px 3px rgba(20,20,22,.28),5px 9px 14px rgba(20,20,22,.17),14px 26px 48px rgba(20,20,22,.26)}.film #holdA{z-index:79}.film #holdB{z-index:68}
 
@@ -260,7 +260,10 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 .film.short #now p{margin-top:6px;font-size:14.5px}.film.short #hear{padding:4px 0}.film.short #now .hand{font-size:24px;margin-top:6px}
 .film.short #hello h2{top:42vh;font-size:50px}.film.short #hello h2+p{top:calc(42vh + 56px);font-size:14.5px;line-height:1.35;max-width:32em}.film.short #hello .big{bottom:46px;font-size:21px}.film.short #hello .links{bottom:12px;font-size:14.5px;gap:4px 20px}.film.short #rew{width:96px;bottom:56px}.film.short #rew .hand{font-size:22px;margin-top:-4px}
 .film.short .case h3{font-size:28px;margin-bottom:8px}.film.short .case p{font-size:14.5px;line-height:1.36}.film.short .case section{padding-top:16px;padding-bottom:16px}.film.short:not(.tallv) .case section:first-child{padding-top:44px}.film.short:not(.tallv) .case{-webkit-mask-image:linear-gradient(transparent 22px,#000 44px);mask-image:linear-gradient(transparent 22px,#000 44px)}.film.short.lockd #nav div{visibility:hidden}.film.short #shut{top:6px}.film.short .case img{max-height:37vh}
-@container (max-width:334px){.back .pics{display:none}.back dl{grid-template-columns:39% 1fr}.s1{width:112px;font-size:12px}.s1 cite{font-size:10.2px}.s2{width:132px;font-size:11.2px}.s2 cite{font-size:10.2px}}
+@container (max-width:356px){.back .pics img{width:12.8cqw;height:12.8cqw}}
+@container (max-width:334px){.s1{width:112px;font-size:12px}.s1 cite{font-size:10.2px}.s2{width:132px;font-size:11.2px}.s2 cite{font-size:10.2px}}
+@container (max-width:296px){.back .pics{display:none}}
+.qf:focus-visible{outline-color:transparent}
 </style>
 </head>
 <body>
@@ -334,7 +337,7 @@ html:not(.film) #snd{display:none}.film #move{display:none}#move{margin-top:22px
 <section id="about">
 <div class="abt"><h2>Sleeve notes</h2><p>I rap for fun, have a computer science degree, and design products for a living. The instinct that picks my music also picks my margins.</p><p>When I’m stuck I solve a Rubik’s Cube. If there’s a dog in the room, I’m with the dog.</p></div>
 <div id="mine">
-<div class="face front"><div class="pane"><b class="nm">Aman Pahwa</b><img src="img/aman.webp" alt="Portrait of Aman Pahwa in a black shirt"><blockquote class="st s1">“Crisp, intuitive, and <span>well-reasoned.”</span><cite>Hakim Singh, senior product designer, AlgoTest</cite></blockquote><blockquote class="st s2">“Attention to detail and ability to balance aesthetics with usability stood out in every project.”<cite>Ajay Kudal, product manager, AlgoTest</cite></blockquote></div></div>
+<div class="face front"><div class="pane"><b class="nm">Aman Pahwa</b><img src="img/aman.webp" alt="Portrait of Aman Pahwa in a black shirt"><blockquote class="st s1">“Crisp, intuitive, and <span>well-reasoned.”</span><cite>Hakim Singh, senior <br>product designer, <br>AlgoTest</cite></blockquote><blockquote class="st s2">“Attention to detail and ability to balance aesthetics with usability stood out in every project.”<cite>Ajay Kudal, product manager, AlgoTest</cite></blockquote></div></div>
 <div class="face back"><div class="pane in"><h3>Credits</h3><dl><dt>AlgoTest (YC S22)</dt><dd>Product designer<span>Apr to Dec 2025</span></dd><dt>Tagembed</dt><dd>UI/UX intern<span>Apr to Oct 2024</span></dd><dt>HireXzo</dt><dd>UI/UX intern<span>Dec 2023 to Mar 2024</span></dd><dt>Halonix</dt><dd>UI/UX intern<span>Feb to May 2023</span></dd></dl>
 <div class="two"><p><b>Recorded at</b>The LNM Institute of Information Technology, B.Sc. Computer Science, 2024. 10kDesigners product design cohort, 2023.</p><p><b>Plays</b>Figma, FigJam, Webflow, prototyping, design systems, usability testing, accessibility.</p></div>
 <div class="pics"><img src="img/me_hill.webp" alt="Aman looking over a lake town in the hills"><img src="img/me_10k.webp" alt="Aman writing by hand in a 10kDesigners T-shirt"></div><p class="cat"><b>AP 013</b>33 rpm, side B to follow</p></div></div>
@@ -755,7 +758,7 @@ function tick(now){
   const was=S;S+=(goal-S)*(1-Math.exp(-dt*(tw?14:8.5)));if(Math.abs(goal-S)<.0004)S=goal;
   if(play>=0&&pT&&Math.abs(goal-(T.dig+(12.6-play)*T.per))>.16){pT=0;plays()}
   pm+=Math.sign(pT-pm)*Math.min(Math.abs(pT-pm),dt/.85);if(!pT&&pm===0&&play>=0)play=-1;
-  const oT=openK>=0&&!root._closing?1:0;om+=Math.sign(oT-om)*Math.min(Math.abs(oT-om),dt/.75);if(!oT&&om===0&&openK>=0){const b=$(`[data-open="${openK}"]`),inn=trk[openK].contains(document.activeElement)||document.activeElement===document.body;trk[openK].classList.remove('open');openK=-1;root._closing=0;if(inn)setTimeout(()=>b.focus({preventScroll:true}),60)}
+  const oT=openK>=0&&!root._closing?1:0;om+=Math.sign(oT-om)*Math.min(Math.abs(oT-om),dt/.75);if(!oT&&om===0&&openK>=0){const b=$(`[data-open="${openK}"]`),inn=trk[openK].contains(document.activeElement)||document.activeElement===document.body;trk[openK].classList.remove('open');openK=-1;root._closing=0;if(inn)setTimeout(()=>hand(b),60)}
   dk+=((P.dkT||0)-dk)*(1-Math.exp(-dt*11));if(Math.abs((P.dkT||0)-dk)<.003)dk=P.dkT||0;
   if(intro<1){intro=clamp((now-introT)/2700);if(S>.05)intro=Math.min(1,intro+dt*2)}
   ptr.lx+=(ptr.x-ptr.lx)*(1-Math.exp(-dt*5));if(Math.abs(ptr.x-ptr.lx)<.002)ptr.lx=ptr.x;
@@ -806,11 +809,14 @@ $$('[data-go]').forEach(a=>a.onclick=e=>{if(!on)return;e.preventDefault();closeC
 armhit.onpointerdown=e=>{armhit.setPointerCapture(e.pointerId);armhit._d=1;root.classList.add('drag');tw=null;ask()};armhit.onpointerup=armhit.onpointercancel=()=>{armhit._d=0;root.classList.remove('drag');settle();ask()};
 armhit.onpointermove=e=>{if(!armhit._d)return;const b=stage.getBoundingClientRect(),a=Math.atan2(-(e.clientX-b.left-P.arm.x),e.clientY-b.top-P.arm.y)/RAD-P.arm.r,ph=(62.1-a)*RAD,rr=Math.sqrt(Math.max(0,52.43-52.27*Math.cos(ph)))/R0;
   if(openK>=0){const c=cases[openK];c.scrollTop=clamp((.95-rr)/.52)*(c.scrollHeight-c.clientHeight)}else window.scrollTo(0,(T.trk+clamp((.962-rr)/.1088,.06,4.94)*T.len)*H);ask()};
+/* the focus ring is for the keyboard: after a tap the focus still moves, quietly */
+let tap=false;addEventListener('pointerdown',()=>{tap=true},{capture:true,passive:true});addEventListener('keydown',()=>{tap=false;$$('.qf').forEach(e=>e.classList.remove('qf'))},true);
+const hand=e=>{e.classList.toggle('qf',tap);e.focus({preventScroll:true})};
 /* cases */
 const chapOf=c=>{const m=c.scrollHeight-c.clientHeight;return m>0?c.scrollTop/m:0};
 cases.forEach((c,k)=>c.addEventListener('scroll',()=>{chap=chapOf(c);ask()},{passive:true}));
 $$('[data-open]').forEach(b=>b.onclick=()=>openCase(+b.dataset.open));
-function openCase(k,re){const h=Object.keys(HASH)[k];if(!re&&self!==top)setHash(h);else{keep('manual');if(!re){mark('replaceState',{at:S},location.hash.slice(1));mark('pushState',{cs:1},h)}}glide(T.trk+k*T.len+.45,500);openK=k;root._closing=0;chap=0;cases[k].scrollTop=0;trk[k].insertBefore(shut,cases[k]);trk[k].classList.add('open');root.classList.add('lock','lockd');setTimeout(()=>shut.focus({preventScroll:true}),60);Snd.hit('push');ask()}
+function openCase(k,re){const h=Object.keys(HASH)[k];if(!re&&self!==top)setHash(h);else{keep('manual');if(!re){mark('replaceState',{at:S},location.hash.slice(1));mark('pushState',{cs:1},h)}}glide(T.trk+k*T.len+.45,500);openK=k;root._closing=0;chap=0;cases[k].scrollTop=0;trk[k].insertBefore(shut,cases[k]);trk[k].classList.add('open');root.classList.add('lock','lockd');setTimeout(()=>hand(shut),60);Snd.hit('push');ask()}
 function closeCase(re){if(openK<0||root._closing)return;root._closing=1;root.classList.remove('lock','lockd');Snd.hit('push');ask();if(!re&&history.state&&history.state.cs){quiet=1;history.back()}}
 shut.onclick=()=>closeCase();addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK>=0)closeCase();else if(play>=0)setPlay(-1)}
   const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,v=e.key==='ArrowDown'||e.key==='PageDown'?1:e.key==='ArrowUp'||e.key==='PageUp'?-1:0;if(!on||e.altKey||e.ctrlKey||e.metaKey||e.target.matches&&e.target.matches('input'))return;
