@@ -27,5 +27,6 @@ const draw=n=>{raf=0;while(P[0]&&n-P[0].t>2600)P.shift();x.clearRect(0,0,W,H);x.
 const pluck=(X,a)=>{if(still)return;P.push({x:X,a,t:performance.now()});if(P.length>4)P.shift();if(!raf)raf=requestAnimationFrame(draw)};
 addEventListener('pointermove',e=>{const y=e.clientY-H*.62;if(py!==undefined&&py*y<0)pluck(e.clientX,Math.sign(y)*Math.min(24,Math.max(6,Math.abs(y-py))));py=y},{passive:true});c.addEventListener('pointerdown',e=>pluck(e.clientX,18));addEventListener('resize',size);size()}
 </script>
+<script data-goatcounter="https://amanpahwa.goatcounter.com/count" async src="/stats.js"></script>
 </body>
 </html>
