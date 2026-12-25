@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy, Aman Pahwa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efeeea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+@font-face{font-family:Hanken;src:url(/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:#efeeea;color:#141416;font:500 18px/1.45 Hanken,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+canvas{display:block;width:100%;height:38vh;touch-action:pan-y}
+main{padding:0 max(4.6vw,20px) 40px}@media(min-aspect-ratio:28/25) and (min-width:861px),(min-aspect-ratio:31/20){main{padding:0 max(3.3vw,20px) 40px}}h1{margin:0 0 0 -.066em;font-weight:600;font-size:clamp(44px,8.4vw,128px);letter-spacing:-.055em;line-height:.95;text-wrap:balance}p{margin:18px 0 26px;font-size:clamp(17px,1.6vw,22px)}
+a{color:inherit;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding-right:9px;border-radius:99px;font-weight:600;text-decoration:none}a:focus-visible{outline:2.5px solid #f04e16;outline-offset:4px}
+i{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0,#eceae4 42%,#d3d0c8 100%);box-shadow:0 0 0 2px rgba(20,20,22,.28),3px 5px 7px rgba(20,20,22,.34),inset 1px 1px 1px #fff;position:relative}i::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#f04e16;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}@media(hover:hover){a:hover i::after{transform:scale(1.28)}}
+main.pv{padding-top:clamp(56px,11vh,130px);padding-bottom:80px}.pv p{max-width:34em;margin:0 0 14px}.pv h1{margin-bottom:.32em}.pv h2{margin:34px 0 6px;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+a.t{display:inline;min-height:0;padding:0;border-radius:3px;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0 9px 0 0;display:flex;align-items:center;gap:12px;min-height:46px;border-radius:99px;cursor:pointer;margin:0 0 30px}button:focus-visible{outline:2.5px solid #f04e16;outline-offset:4px}@media(hover:hover){button:hover i::after{transform:scale(1.28)}}.bk{margin-top:22px}
+</style>
+</head>
+<body>
+<main class="pv"><h1>Privacy</h1>
+<p>I count visits to see which work people open. There are no cookies, and I can’t tell who you are.</p>
+<h2>What is counted</h2>
+<p><a class="t" href="https://www.goatcounter.com/help/privacy">GoatCounter</a> adds up visits, the site you came from, your region, language, browser and screen size, and what gets opened here.</p>
+<h2>What is recorded</h2>
+<p><a class="t" href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a> records clicks, taps, scrolling and pointer movement on this page, so I can see where the design works and where it doesn’t. Microsoft keeps most recordings for 30 days and some for up to 9 months.</p>
+<h2>Your choice</h2>
+<p id="st">Both are on in this browser.</p>
+<button id="sw" type="button"><i></i><span>Turn them off here</span></button>
+<p>Questions? <a class="t" href="/#hello">Say hello</a>.</p>
+<a class="bk" href="/"><i></i>Back to the start</a></main>
+<script>
+{const st=document.getElementById('st'),b=document.getElementById('sw'),get=()=>{try{return localStorage.getItem('skipgc')==='t'}catch(_){return false}};
+const show=()=>{const o=get();st.textContent=o?'Both are off in this browser.':navigator.globalPrivacyControl?'Your browser asks sites not to track, so nothing is recorded. Your visit is still counted.':'Both are on in this browser.';b.lastChild.textContent=o?'Turn them on again':'Turn them off here'};
+b.onclick=()=>{try{get()?localStorage.removeItem('skipgc'):localStorage.setItem('skipgc','t')}catch(_){}show()};show()}
+</script>
+</body>
+</html>

@@ -287,10 +287,22 @@
   var tell = function (name, title) {
     if (told[name]) return
     told[name] = 1
+    if (window.clarity) try { clarity('event', name) } catch (_) {} // so recordings can be filtered by what happened
     line.push({ path: name, title: title, event: true })
     if (!busy) busy = setTimeout(next, 400)
   }
   addEventListener('pagehide', function () { while (line.length) try { goatcounter.count(line.shift()) } catch (_) { return } })
+
+  // Microsoft Clarity: heatmaps and recordings, without cookies, after the page has finished loading.
+  // Left out for anyone who opted out on the privacy page or whose browser asks not to be tracked.
+  var CLARITY = 'zyokpqc6zz', off = false
+  try { off = localStorage.getItem('skipgc') === 't' } catch (_) {}
+  if (!off && !navigator.globalPrivacyControl && self === top && /(^|\.)amanpahwaofficial\.in$/.test(location.hostname)) {
+    window.clarity = window.clarity || function () { (clarity.q = clarity.q || []).push(arguments) }
+    clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' })
+    var load = function () { setTimeout(function () { var c = d.createElement('script'); c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY; d.head.appendChild(c) }, 1200) }
+    if (d.readyState === 'complete') load(); else addEventListener('load', load)
+  }
 
   // sections: counted after two seconds there, so gliding past one does not count
   var at = '', since = 0

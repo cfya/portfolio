@@ -44,3 +44,5 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com), without cook
 To leave your own visits out, open https://amanpahwaofficial.in/#toggle-goatcounter once in each browser you use. Open it again to undo that.
 
 To learn where a visit came from, add a name to the links you hand out, for example `https://amanpahwaofficial.in/?utm_campaign=resume`. It appears under Campaigns.
+
+Heatmaps and recordings come from [Microsoft Clarity](https://clarity.microsoft.com/projects/view/zyokpqc6zz/dashboard), with cookies switched off in its settings. `stats.js` loads it after the page. `privacy.html` tells visitors about both and lets them opt out, so update it if this changes. Google searches are in [Search Console](https://search.google.com/search-console?resource_id=sc-domain:amanpahwaofficial.in); keep the `google-site-verification` record in the domain's DNS.
