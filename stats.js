@@ -299,6 +299,31 @@
     if (n !== at) { at = n; since = Date.now() } else if (n && Date.now() - since > 2000) tell('reached-' + n, 'Reached ' + a.textContent)
   }, 500)
 
+  // time: only while the page is in view and was touched in the last minute
+  var active = 0, last = Date.now(), steps = [[10, '10-seconds', '10 seconds'], [30, '30-seconds', '30 seconds'], [60, '1-minute', '1 minute'], [180, '3-minutes', '3 minutes'], [300, '5-minutes', '5 minutes'], [600, '10-minutes', '10 minutes']]
+  ;['scroll', 'pointermove', 'pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { addEventListener(n, function () { last = Date.now() }, { capture: true, passive: true }) })
+  setInterval(function () {
+    if (d.hidden || Date.now() - last > 60000) return
+    active++
+    steps.forEach(function (t) { if (active >= t[0]) tell('stayed-' + t[1], 'Stayed ' + t[2]) })
+  }, 1000)
+
+  // the plain version, read to the bottom
+  addEventListener('scroll', function () {
+    if (!root.classList.contains('film') && scrollY > 200 && scrollY + innerHeight > root.scrollHeight - 200) tell('plain-version-finished', 'Read the plain version to the end')
+  }, { passive: true })
+
+  // how fast the page appeared, and anything that broke
+  addEventListener('load', function () {
+    setTimeout(function () {
+      var f = performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0]
+      if (!f) return
+      var t = f.startTime, k = t < 1000 ? ['under-1s', 'under 1 second'] : t < 2500 ? ['1-to-2.5s', '1 to 2.5 seconds'] : t < 4000 ? ['2.5-to-4s', '2.5 to 4 seconds'] : ['over-4s', 'over 4 seconds']
+      tell('speed-' + k[0], 'Page appeared in ' + k[1])
+    }, 1500)
+  })
+  addEventListener('error', function (e) { if (e.message && (e.filename || '').indexOf(location.origin) === 0) tell('error-' + slug(e.message).slice(0, 60), 'Page error: ' + e.message.slice(0, 120)) })
+
   // cases read to the end
   var project = function (e) { var t = e.closest('.trk'); return t ? $('h2', t).textContent : '' }
   d.addEventListener('scroll', function (e) {
@@ -325,6 +350,8 @@
     else if (b.id === 'hear') tell('listened-' + slug(t), 'Went to hear ' + t)
     else if (b.id === 'play') setTimeout(function () { if (t && words === 'Take it out' && b.textContent.trim() !== words) tell('record-' + slug(t), 'Took out ' + t) }, 60)
     else if (b.id === 'snd' || b.id === 'pwr') setTimeout(function () { if (/on$/.test($('#snd').getAttribute('aria-label'))) tell('sound-on', 'Turned the sound on') }, 60)
+    else if (b.id === 'rew') tell('rewound', 'Rewound the tape')
+    else if (b.id === 'prev' || b.id === 'next') tell('flipped-records', 'Flipped through the crate')
     else if (/^mailto:/.test(h)) tell('contact-email', 'Clicked the email address')
     else if (/^https?:/.test(h) && b.hostname !== location.hostname) {
       if (project(b)) tell('more-' + slug(project(b)) + '-' + slug(words), words + ': ' + project(b))

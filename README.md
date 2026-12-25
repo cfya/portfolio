@@ -36,6 +36,10 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com), without cook
 | `record-` / `listened-` | took a record out / went to hear it |
 | `contact-` | clicked or copied the email address, LinkedIn, Behance, X or the older site |
 | `sound-on`, `plain-version` | turned the sound on, chose the plain version |
+| `stayed-` | time with the page in view and in use |
+| `flipped-records`, `rewound` | flipped through the crate, rewound the tape |
+| `speed-` | how quickly the page appeared |
+| `error-` | something on the page broke |
 
 To leave your own visits out, open https://amanpahwaofficial.in/#toggle-goatcounter once in each browser you use. Open it again to undo that.
 
